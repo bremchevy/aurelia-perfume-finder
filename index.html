@@ -12,18 +12,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <style>
       :root{
-        --bg:#0a0908;
-        --bg-2:#12100d;
-        --panel:#161310;
-        --panel-2:#1c1813;
-        --line:rgba(201,162,75,.28);
-        --line-soft:rgba(201,162,75,.14);
-        --gold:#c9a24b;
-        --gold-bright:#e6c878;
-        --gold-deep:#8a6d2f;
-        --cream:#f3ead8;
-        --cream-dim:#cfc4ab;
-        --muted:#9a8f78;
+        --bg:#faf5ec;
+        --bg-2:#f4ecdd;
+        --panel:#fffdf7;
+        --panel-2:#f7efdf;
+        --line:rgba(138,109,47,.35);
+        --line-soft:rgba(138,109,47,.18);
+        --gold:#a07c2c;
+        --gold-bright:#8a6d2f;
+        --gold-deep:#6e5620;
+        --cream:#3d2c1c;
+        --cream-dim:#6b5844;
+        --muted:#8a7a63;
         --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
         --sans:"Jost",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
       }
@@ -46,7 +46,7 @@
       /* ---------- Header ---------- */
       header.site{
         position:sticky; top:0; z-index:40;
-        background:rgba(10,9,8,.92); backdrop-filter:blur(10px);
+        background:rgba(250,245,236,.92); backdrop-filter:blur(10px);
         border-bottom:1px solid var(--line-soft);
       }
       .bar{
@@ -80,7 +80,7 @@
         font-size:.68rem; font-weight:600; display:flex; align-items:center; justify-content:center;
         padding:0 5px; font-family:var(--sans);
       }
-      .count-badge.zero{ background:#3a332a; color:var(--muted); }
+      .count-badge.zero{ background:#e8dcc4; color:var(--muted); }
 
       /* ---------- Hero ---------- */
       .hero{ padding:72px 0 84px; border-bottom:1px solid var(--line-soft);
@@ -167,7 +167,7 @@
         font-size:.75rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); font-weight:500;
       }
       .quiz-count{ font-family:var(--serif); font-style:italic; color:var(--muted); font-size:1rem; }
-      .progress{ height:2px; background:#2c2619; margin:18px 0 30px; }
+      .progress{ height:2px; background:#e3d5ba; margin:18px 0 30px; }
       .progress-bar{ height:100%; background:var(--gold); width:25%; transition:width .35s ease; }
       .quiz-question{
         font-family:var(--serif); font-size:clamp(1.6rem,3.4vw,2.1rem); font-weight:500;
@@ -227,14 +227,14 @@
         position:relative; height:190px; display:flex; align-items:flex-end; justify-content:center;
         background:
           radial-gradient(ellipse 75% 55% at 50% 88%, var(--glow,rgba(201,162,75,.25)), transparent 70%),
-          linear-gradient(180deg,#100e0b,#171410);
+          linear-gradient(180deg,#fdf8ee,#f3e9d4);
         border-bottom:1px solid var(--line-soft); overflow:hidden;
       }
       .bottle-stage::after{
         content:""; position:absolute; left:12%; right:12%; bottom:20px; height:1px;
         background:linear-gradient(90deg,transparent,var(--line),transparent);
       }
-      .bottle{ position:relative; width:74px; margin-bottom:26px; filter:drop-shadow(0 14px 18px rgba(0,0,0,.6)); }
+      .bottle{ position:relative; width:74px; margin-bottom:26px; filter:drop-shadow(0 14px 18px rgba(120,90,40,.25)); }
       .bottle .cap{
         width:34px; height:30px; margin:0 auto;
         background:linear-gradient(100deg,#7c5f24,#e6c878 45%,#a37f33 80%,#6d551f);
@@ -294,7 +294,7 @@
       .fav-btn{
         position:absolute; top:10px; right:10px; z-index:3;
         width:44px; height:44px; border-radius:50%;
-        background:rgba(10,9,8,.72); border:1px solid var(--line-soft);
+        background:rgba(250,245,236,.72); border:1px solid var(--line-soft);
         color:var(--cream-dim); font-size:1.05rem; display:flex; align-items:center; justify-content:center;
       }
       .fav-btn:hover{ border-color:var(--gold); color:var(--gold-bright); }
@@ -308,7 +308,7 @@
       .card .meta{ margin-top:12px; display:flex; flex-wrap:wrap; gap:7px; }
       .tag{
         font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
-        border:1px solid #2e2820; padding:4px 9px; border-radius:999px;
+        border:1px solid var(--line-soft); padding:4px 9px; border-radius:999px;
       }
       .card .foot{
         margin-top:auto; padding-top:20px; display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -347,7 +347,7 @@
       /* ---------- Toast ---------- */
       .toast{
         position:fixed; left:50%; bottom:26px; transform:translate(-50%,80px);
-        background:#1e1a13; border:1px solid var(--gold); color:var(--cream);
+        background:#fffdf7; border:1px solid var(--gold); color:var(--cream);
         padding:13px 22px; font-size:.9rem; letter-spacing:.04em; z-index:60;
         opacity:0; transition:transform .35s ease,opacity .35s ease; pointer-events:none;
         max-width:min(92vw,480px); text-align:center;
@@ -840,6 +840,7 @@
       var qNext = document.getElementById("quizNext");
 
       function renderStep(){
+        var shell=document.querySelector(".quiz-shell"); if(shell && stepIndex>0){ shell.scrollIntoView({behavior:"smooth",block:"start"}); }
         var step = QUIZ[stepIndex];
         qLabel.textContent = step.label;
         qCount.textContent = (stepIndex + 1) + " of " + QUIZ.length;
