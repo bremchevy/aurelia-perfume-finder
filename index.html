@@ -12,18 +12,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <style>
       :root{
-        --bg:#0a0908;
-        --bg-2:#12100d;
-        --panel:#161310;
-        --panel-2:#1c1813;
-        --line:rgba(201,162,75,.28);
-        --line-soft:rgba(201,162,75,.14);
-        --gold:#c9a24b;
-        --gold-bright:#e6c878;
-        --gold-deep:#8a6d2f;
-        --cream:#f3ead8;
-        --cream-dim:#cfc4ab;
-        --muted:#9a8f78;
+        --bg:#faf5ec;
+        --bg-2:#f4ecdd;
+        --panel:#fffdf7;
+        --panel-2:#f7efdf;
+        --line:rgba(138,109,47,.35);
+        --line-soft:rgba(138,109,47,.18);
+        --gold:#a07c2c;
+        --gold-bright:#8a6d2f;
+        --gold-deep:#6e5620;
+        --cream:#3d2c1c;
+        --cream-dim:#6b5844;
+        --muted:#8a7a63;
         --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
         --sans:"Jost",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
       }
@@ -46,7 +46,7 @@
       /* ---------- Header ---------- */
       header.site{
         position:sticky; top:0; z-index:40;
-        background:rgba(10,9,8,.92); backdrop-filter:blur(10px);
+        background:rgba(250,245,236,.92); backdrop-filter:blur(10px);
         border-bottom:1px solid var(--line-soft);
       }
       .bar{
@@ -80,7 +80,7 @@
         font-size:.68rem; font-weight:600; display:flex; align-items:center; justify-content:center;
         padding:0 5px; font-family:var(--sans);
       }
-      .count-badge.zero{ background:#3a332a; color:var(--muted); }
+      .count-badge.zero{ background:#e8dcc4; color:var(--muted); }
 
       /* ---------- Hero ---------- */
       .hero{ padding:72px 0 84px; border-bottom:1px solid var(--line-soft);
@@ -167,7 +167,7 @@
         font-size:.75rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); font-weight:500;
       }
       .quiz-count{ font-family:var(--serif); font-style:italic; color:var(--muted); font-size:1rem; }
-      .progress{ height:2px; background:#2c2619; margin:18px 0 30px; }
+      .progress{ height:2px; background:#e3d5ba; margin:18px 0 30px; }
       .progress-bar{ height:100%; background:var(--gold); width:25%; transition:width .35s ease; }
       .quiz-question{
         font-family:var(--serif); font-size:clamp(1.6rem,3.4vw,2.1rem); font-weight:500;
@@ -227,14 +227,14 @@
         position:relative; height:190px; display:flex; align-items:flex-end; justify-content:center;
         background:
           radial-gradient(ellipse 75% 55% at 50% 88%, var(--glow,rgba(201,162,75,.25)), transparent 70%),
-          linear-gradient(180deg,#100e0b,#171410);
+          linear-gradient(180deg,#fdf8ee,#f3e9d4);
         border-bottom:1px solid var(--line-soft); overflow:hidden;
       }
       .bottle-stage::after{
         content:""; position:absolute; left:12%; right:12%; bottom:20px; height:1px;
         background:linear-gradient(90deg,transparent,var(--line),transparent);
       }
-      .bottle{ position:relative; width:74px; margin-bottom:26px; filter:drop-shadow(0 14px 18px rgba(0,0,0,.6)); }
+      .bottle{ position:relative; width:74px; margin-bottom:26px; filter:drop-shadow(0 14px 18px rgba(120,90,40,.25)); }
       .bottle .cap{
         width:34px; height:30px; margin:0 auto;
         background:linear-gradient(100deg,#7c5f24,#e6c878 45%,#a37f33 80%,#6d551f);
@@ -294,7 +294,7 @@
       .fav-btn{
         position:absolute; top:10px; right:10px; z-index:3;
         width:44px; height:44px; border-radius:50%;
-        background:rgba(10,9,8,.72); border:1px solid var(--line-soft);
+        background:rgba(250,245,236,.72); border:1px solid var(--line-soft);
         color:var(--cream-dim); font-size:1.05rem; display:flex; align-items:center; justify-content:center;
       }
       .fav-btn:hover{ border-color:var(--gold); color:var(--gold-bright); }
@@ -308,7 +308,7 @@
       .card .meta{ margin-top:12px; display:flex; flex-wrap:wrap; gap:7px; }
       .tag{
         font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
-        border:1px solid #2e2820; padding:4px 9px; border-radius:999px;
+        border:1px solid var(--line-soft); padding:4px 9px; border-radius:999px;
       }
       .card .foot{
         margin-top:auto; padding-top:20px; display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -347,7 +347,7 @@
       /* ---------- Toast ---------- */
       .toast{
         position:fixed; left:50%; bottom:26px; transform:translate(-50%,80px);
-        background:#1e1a13; border:1px solid var(--gold); color:var(--cream);
+        background:#fffdf7; border:1px solid var(--gold); color:var(--cream);
         padding:13px 22px; font-size:.9rem; letter-spacing:.04em; z-index:60;
         opacity:0; transition:transform .35s ease,opacity .35s ease; pointer-events:none;
         max-width:min(92vw,480px); text-align:center;
@@ -409,6 +409,49 @@
         html{ scroll-behavior:auto; }
         .progress-bar,.toast{ transition:none; }
       }
+
+      /* ---------- Veil additions ---------- */
+      .spotlight{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+      .spot{border:1px solid var(--line-soft);background:var(--panel);padding:36px 30px}
+      .spot .act{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+      .spot h3{font-family:var(--serif);font-size:2.2rem;font-weight:500;color:var(--cream);margin:12px 0 10px}
+      .spot h3 em{color:var(--gold-bright)}
+      .spot p{color:var(--cream-dim);font-size:.95rem}
+      .spot .ings{margin-top:16px;display:flex;flex-wrap:wrap;gap:7px}
+      .journal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+      .jcard{border:1px solid var(--line-soft);background:var(--panel);padding:30px}
+      .jcard .jtag{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600}
+      .jcard h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--cream);margin:12px 0 8px;line-height:1.2}
+      .jcard p{color:var(--cream-dim);font-size:.94rem}
+      .faq{max-width:760px;margin:0 auto}
+      .faq details{border-bottom:1px solid var(--line-soft);padding:20px 4px}
+      .faq summary{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--cream);cursor:pointer;list-style:none}
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{content:"+";float:right;color:var(--gold)}
+      .faq details[open] summary::after{content:"–"}
+      .faq p{color:var(--cream-dim);margin-top:10px;font-size:.96rem}
+      .drawer-backdrop{position:fixed;inset:0;background:rgba(61,44,28,.35);backdrop-filter:blur(2px);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+      .drawer-backdrop.open{opacity:1;pointer-events:auto}
+      .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:#fffdf7;z-index:90;transform:translateX(105%);transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(61,44,28,.18)}
+      .drawer.open{transform:none}
+      .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:24px 26px;border-bottom:1px solid var(--line-soft)}
+      .drawer-head h3{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--cream)}
+      .drawer-close{background:none;border:1px solid var(--line-soft);width:40px;height:40px;border-radius:50%;color:var(--cream);font-size:1rem}
+      .drawer-body{flex:1;overflow-y:auto;padding:20px 26px}
+      .drawer-empty{color:var(--muted);font-family:var(--serif);font-style:italic;font-size:1.1rem;text-align:center;margin-top:60px}
+      .ditem{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-soft);align-items:center}
+      .ditem .dmeta{flex:1}
+      .ditem h4{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--cream)}
+      .ditem p{color:var(--muted);font-size:.85rem}
+      .qty{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-soft);border-radius:999px;padding:4px 10px;margin-top:8px}
+      .qty button{background:none;border:0;color:var(--cream);font-size:1rem;cursor:pointer}
+      .drawer-foot{padding:22px 26px;border-top:1px solid var(--line-soft)}
+      .drawer-total{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.3rem;color:var(--cream);margin-bottom:16px}
+      .drawer-checkout{width:100%;background:#3d2c1c;color:#faf5ec;border:0;padding:17px;border-radius:999px;letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;font-weight:600;cursor:pointer}
+      .result-card:first-child{border-color:var(--gold);background:linear-gradient(180deg,#fff8ea,var(--panel))}
+      .quiz-options{animation:qfade .35s ease}
+      @keyframes qfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+      @media(max-width:900px){.spotlight,.journal{grid-template-columns:1fr}}
     </style>
     <link rel="preload" as="image" href="assets/hero-poster.webp" />
     <link rel="stylesheet" href="assets/hero.css" />
@@ -601,6 +644,66 @@
           </div>
         </div>
       </section>
+
+      <!-- Notes spotlight -->
+      <section class="block">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">An Impression in Three Acts</p>
+            <h2>Citrus. Petal. <em>Amber.</em></h2>
+            <p>Every Aurelia fragrance is composed in three acts — the opening, the heart, and what lingers on skin.</p>
+          </div>
+          <div class="spotlight">
+            <div class="spot"><p class="act">Act I · The Opening</p><h3><em>Citrus</em></h3>
+              <p>The first fifteen minutes. Bright, weightless, awake — lemon, yuzu and bergamot that announce you softly.</p>
+              <div class="ings"><span class="tag">Sicilian lemon</span><span class="tag">Yuzu</span><span class="tag">Bergamot</span><span class="tag">Grapefruit</span></div></div>
+            <div class="spot"><p class="act">Act II · The Heart</p><h3><em>Petal</em></h3>
+              <p>The character. Rose, jasmine and peony bloom as the opening fades — romantic, luminous, unmistakably yours.</p>
+              <div class="ings"><span class="tag">Damask rose</span><span class="tag">Jasmine</span><span class="tag">Peony</span><span class="tag">Neroli</span></div></div>
+            <div class="spot"><p class="act">Act III · The Lingering</p><h3><em>Amber</em></h3>
+              <p>What stays on a collar, a scarf, a memory. Amber, oud, vanilla and woods that warm with your skin.</p>
+              <div class="ings"><span class="tag">Amber</span><span class="tag">Oud</span><span class="tag">Vanilla</span><span class="tag">Sandalwood</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Journal -->
+      <section class="block" style="background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">The Scent Journal</p>
+            <h2>Worn well</h2>
+          </div>
+          <div class="journal">
+            <article class="jcard"><p class="jtag">Ritual</p><h3>Where to wear it</h3>
+              <p>Pulse points warm fragrance and help it bloom — wrists, the base of the throat, behind the ears. Two sprays is a signature; five is a statement.</p></article>
+            <article class="jcard"><p class="jtag">Layering</p><h3>Two scents, one story</h3>
+              <p>Start with the deeper fragrance, then mist the brighter one over it. Citrus over amber reads like sunlight through a window.</p></article>
+            <article class="jcard"><p class="jtag">Keeping</p><h3>Make it last</h3>
+              <p>Store away from heat and light, and apply to moisturised skin. Fragrance clings to oil far longer than to dry skin.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block">
+        <div class="wrap">
+          <div class="section-head center">
+            <p class="eyebrow">Questions</p>
+            <h2>Before you choose</h2>
+          </div>
+          <div class="faq">
+            <details><summary>How does the finder work?</summary>
+              <p>Four questions — occasion, family, intensity and season. We score all eight fragrances against your answers and show the closest matches, with the reason each was chosen.</p></details>
+            <details><summary>How long will a fragrance last on skin?</summary>
+              <p>Soft &amp; close scents sit near the skin for a few hours. Balanced wears through a day. Bold &amp; lasting — amber, oud, woods — can linger into the next morning on fabric.</p></details>
+            <details><summary>Which family should I start with?</summary>
+              <p>If you are unsure, start balanced and floral or woody — they suit most occasions. Citrus shines in heat; oriental comes alive after dark.</p></details>
+            <details><summary>Can I save fragrances for later?</summary>
+              <p>Yes — tap the heart on any fragrance and it waits in your favourites. Your bag holds what you are ready to take home.</p></details>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site">
@@ -611,6 +714,17 @@
       </div>
     </footer>
 
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="drawer" aria-label="Bag and favourites">
+      <div class="drawer-head"><h3 id="drawerTitle">Your bag</h3>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="Close">✕</button></div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot">
+        <div class="drawer-total"><span>Total</span><span id="drawerTotal">$0</span></div>
+        <button class="drawer-checkout" id="drawerCheckout" type="button">Checkout</button>
+      </div>
+    </aside>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
@@ -775,17 +889,6 @@
           showToast("<strong>" + prod.name + "</strong> added to your bag — " + cartCount + (cartCount === 1 ? " item" : " items") + " in your bag.");
         }
       });
-      document.getElementById("wishlistBtn").addEventListener("click", function(){
-        activeFamily = "Favourites";
-        filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-family") === "Favourites" ? "true" : "false"); });
-        renderCatalogue();
-        document.getElementById("collection").scrollIntoView({ behavior:"smooth" });
-      });
-      document.getElementById("cartBtn").addEventListener("click", function(){
-        showToast(cartCount === 0
-          ? "Your bag is empty — add a fragrance from the collection."
-          : "Your bag holds <strong>" + cartCount + (cartCount === 1 ? " fragrance" : " fragrances") + "</strong>.");
-      });
 
       /* ================= Quiz ================= */
       var QUIZ = [
@@ -840,6 +943,7 @@
       var qNext = document.getElementById("quizNext");
 
       function renderStep(){
+        var shell=document.querySelector(".quiz-shell"); if(shell && stepIndex>0){ shell.scrollIntoView({behavior:"smooth",block:"start"}); }
         var step = QUIZ[stepIndex];
         qLabel.textContent = step.label;
         qCount.textContent = (stepIndex + 1) + " of " + QUIZ.length;
@@ -948,6 +1052,66 @@
         renderStep();
         document.getElementById("finder").scrollIntoView({ behavior:"smooth" });
       });
+
+
+      /* ================= Bag + wishlist drawers ================= */
+      var bagItems = {};
+      document.addEventListener("click", function(e){
+        var addBtn = e.target.closest("[data-add]");
+        if (addBtn){ var id = addBtn.getAttribute("data-add"); bagItems[id] = (bagItems[id]||0) + 1; }
+      });
+      var drawer = document.getElementById("drawer");
+      var backdrop = document.getElementById("drawerBackdrop");
+      var drawerBody = document.getElementById("drawerBody");
+      var drawerTitle = document.getElementById("drawerTitle");
+      var drawerFoot = document.getElementById("drawerFoot");
+      var drawerTotal = document.getElementById("drawerTotal");
+      var drawerMode = "bag";
+      function openDrawer(mode){
+        drawerMode = mode; renderDrawer();
+        drawer.classList.add("open"); backdrop.classList.add("open");
+      }
+      function closeDrawer(){ drawer.classList.remove("open"); backdrop.classList.remove("open"); }
+      function renderDrawer(){
+        drawerTitle.textContent = drawerMode === "bag" ? "Your bag" : "Favourites";
+        var ids = drawerMode === "bag" ? Object.keys(bagItems) : Object.keys(favourites);
+        drawerFoot.style.display = drawerMode === "bag" && ids.length ? "block" : "none";
+        if (!ids.length){
+          drawerBody.innerHTML = '<p class="drawer-empty">' + (drawerMode === "bag"
+            ? "Your bag is empty — add a fragrance from the collection."
+            : "Nothing saved yet — tap the heart on any fragrance.") + '</p>';
+          return;
+        }
+        var total = 0;
+        drawerBody.innerHTML = ids.map(function(id){
+          var p = byId[id]; var qty = bagItems[id] || 1; total += p.price * qty;
+          return '<div class="ditem"><div class="mini-stage" style="--glow:' + p.glow + ';height:76px;width:64px;flex:none">' + bottleHTML(p,true) + '</div>'
+            + '<div class="dmeta"><h4>' + p.name + '</h4><p>' + p.notes + '</p>'
+            + (drawerMode === "bag"
+              ? '<span class="qty"><button type="button" data-qty="-1" data-id="' + id + '">−</button>' + qty + '<button type="button" data-qty="1" data-id="' + id + '">+</button></span>'
+              : '<span class="qty"><button type="button" data-add="' + id + '">Add to bag</button></span>')
+            + '</div><p class="rprice">$' + (p.price * qty) + '</p></div>';
+        }).join("");
+        drawerTotal.textContent = "$" + total;
+      }
+      drawerBody.addEventListener("click", function(e){
+        var q = e.target.closest("[data-qty]");
+        if (q){
+          var id = q.getAttribute("data-id");
+          bagItems[id] = (bagItems[id]||0) + parseInt(q.getAttribute("data-qty"),10);
+          if (bagItems[id] <= 0) delete bagItems[id];
+          cartCount = Object.keys(bagItems).reduce(function(a,k){ return a + bagItems[k]; },0);
+          refreshCounts(); renderDrawer();
+        }
+        if (e.target.closest("[data-add]")) setTimeout(renderDrawer, 50);
+      });
+      document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+      document.getElementById("drawerCheckout").addEventListener("click", function(){
+        showToast("This is a concept boutique — <strong>checkout is a demonstration</strong>.");
+      });
+      document.getElementById("cartBtn").addEventListener("click", function(){ openDrawer("bag"); });
+      document.getElementById("wishlistBtn").addEventListener("click", function(){ openDrawer("fav"); });
 
       /* ================= Init ================= */
       renderCatalogue();
