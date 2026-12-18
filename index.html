@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Aurelia — an AI-powered luxury perfume finder. Take the scent quiz and browse a catalogue of eight fragrances." />
+    <meta name="description" content="Aurelia — an AI-powered luxury perfume finder. Take the scent quiz and browse a catalogue of twelve fragrances." />
     <link rel="icon" href="data:," />
     <title>Aurelia Perfume Finder</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -488,7 +488,7 @@
         </div>
         <div class="hero-bottle-stage" aria-hidden="true"><img src="assets/hero-bottle.webp" alt="" width="485" height="1228" fetchpriority="high" /></div>
         <div class="hero-glow" aria-hidden="true"></div>
-        <p class="hero-signature">The fragrance discovery<br />Eight scents. Endless possibility.</p>
+        <p class="hero-signature">The fragrance discovery<br />Twelve scents. Endless possibility.</p>
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">Good taste. Dangerous chemistry.</p>
@@ -590,7 +590,7 @@
         <div class="wrap">
           <div class="section-head">
             <p class="eyebrow">The Collection</p>
-            <h2>Eight fragrances</h2>
+            <h2>Twelve fragrances</h2>
             <p>A small catalogue, composed like a wardrobe. Filter by family, or order by price.</p>
           </div>
 
@@ -694,7 +694,7 @@
           </div>
           <div class="faq">
             <details><summary>How does the finder work?</summary>
-              <p>Four questions — occasion, family, intensity and season. We score all eight fragrances against your answers and show the closest matches, with the reason each was chosen.</p></details>
+              <p>Four questions — occasion, family, intensity and season. We score all twelve fragrances against your answers and show the closest matches, with the reason each was chosen.</p></details>
             <details><summary>How long will a fragrance last on skin?</summary>
               <p>Soft &amp; close scents sit near the skin for a few hours. Balanced wears through a day. Bold &amp; lasting — amber, oud, woods — can linger into the next morning on fabric.</p></details>
             <details><summary>Which family should I start with?</summary>
@@ -769,7 +769,28 @@
           notes:"Oud · saffron · patchouli", price:32,
           intensity:"bold", intensityLabel:"Bold & lasting",
           seasons:["winter"], occasions:["evening","celebration"],
-          shape:"shape-wide", liquid:"#4a2c14", liquidTop:"#7a4d22", glow:"rgba(122,77,34,.45)", initial:"O" }
+          shape:"shape-wide", liquid:"#4a2c14", liquidTop:"#7a4d22", glow:"rgba(122,77,34,.45)", initial:"O" },
+        { id:"peach-veil", name:"Peach Veil", family:"Floral",
+          notes:"White peach · osmanthus · soft musk", price:16,
+          intensity:"soft", intensityLabel:"Soft & close",
+          seasons:["spring","summer"], occasions:["daily","celebration"],
+          shape:"shape-round", liquid:"#e8a87c", liquidTop:"#f6cfae", glow:"rgba(232,168,124,.35)", initial:"P" },
+        { id:"fig-fern", name:"Fig & Fern", family:"Citrus",
+          notes:"Green fig · fern · grapefruit leaf", price:15,
+          intensity:"balanced", intensityLabel:"Balanced",
+          seasons:["spring","summer"], occasions:["daily","quiet"],
+          shape:"shape-tall", liquid:"#7d9b6a", liquidTop:"#aec79c", glow:"rgba(125,155,106,.35)", initial:"F" },
+        { id:"vetiver-dawn", name:"Vetiver Dawn", family:"Woody",
+          notes:"Vetiver · sage · dry cedar", price:24,
+          intensity:"balanced", intensityLabel:"Balanced",
+          seasons:["autumn","spring"], occasions:["daily","evening"],
+          shape:"", liquid:"#6b7a52", liquidTop:"#97a578", glow:"rgba(107,122,82,.38)", initial:"V" },
+        { id:"noir-cafe", name:"Noir Café", family:"Oriental",
+          notes:"Espresso · cacao · smoked vanilla", price:30,
+          intensity:"bold", intensityLabel:"Bold & lasting",
+          seasons:["winter","autumn"], occasions:["evening","celebration"],
+          shape:"shape-wide", liquid:"#3a2418", liquidTop:"#5f3d28", glow:"rgba(95,61,40,.45)", initial:"N" }
+
       ];
       var byId = {};
       PERFUMES.forEach(function(p){ byId[p.id] = p; });
